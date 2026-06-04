@@ -2,6 +2,8 @@
 
 Use this reference when deciding which layer to repair.
 
+Only repair local configuration and plugin state for a lawfully installed Codex Desktop copy. Do not use these checks to bypass access controls, service restrictions, account permissions, licensing terms, or security protections, and do not redistribute files copied from an installed application.
+
 ## PATH Failures
 
 Codex Desktop can inherit a PATH that lacks standard Windows directories. This appears in logs as:
@@ -28,7 +30,7 @@ Current Codex expects:
 %USERPROFILE%\.codex\.tmp\bundled-marketplaces\openai-bundled\.agents\plugins\marketplace.json
 ```
 
-If `.tmp\bundled-marketplaces\openai-bundled` contains only partial plugin folders, `codex plugin list` may omit `openai-bundled` or show bundled plugins as not installed. Copy the bundled marketplace from:
+If `.tmp\bundled-marketplaces\openai-bundled` contains only partial plugin folders, `codex plugin list` may omit `openai-bundled` or show bundled plugins as not installed. For local repair only, copy the bundled marketplace from the user's own installed Codex Desktop resources:
 
 ```text
 <OpenAI.Codex InstallLocation>\app\resources\plugins\openai-bundled

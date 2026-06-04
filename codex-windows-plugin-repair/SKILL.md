@@ -1,13 +1,15 @@
 ---
 name: codex-windows-plugin-repair
-description: Diagnose and repair Codex Desktop plugin problems on Windows, especially Browser, Chrome, and Computer Use failures caused by broken local marketplace mirrors, missing .agents/plugins/marketplace.json files, locked extension-host.exe processes, stale chrome-native-hosts state, missing Chrome native host manifests, missing extension-host-config.json, or PATH failures such as spawn powershell.exe ENOENT, spawn reg ENOENT, and spawn tar ENOENT. Use before considering Codex Desktop MSIX repackaging or reinstalling.
+description: Diagnose and repair Codex Desktop plugin problems on Windows, especially Browser, Chrome, and Computer Use failures caused by broken local marketplace mirrors already present in the installed app, missing .agents/plugins/marketplace.json files, locked extension-host.exe processes, stale chrome-native-hosts state, missing Chrome native host manifests, missing extension-host-config.json, or PATH failures such as spawn powershell.exe ENOENT, spawn reg ENOENT, and spawn tar ENOENT. Use only for local configuration and plugin-state repair on a lawfully installed Codex Desktop copy.
 ---
 
 # Codex Windows Plugin Repair
 
 ## Safety Boundary
 
-Start with local plugin state and Windows PATH repair. Do not uninstall, reinstall, or repack Codex Desktop unless the user explicitly asks for that path after local plugin repair is proven insufficient.
+Start with local plugin state and Windows PATH repair. Do not uninstall, reinstall, modify, repackage, redistribute, or patch Codex Desktop. If local plugin-state repair is proven insufficient, stop and recommend official support, an official update, or a user-managed reinstall path.
+
+Do not bypass access controls, service restrictions, account permissions, feature availability, licensing terms, or security protections. Do not reverse engineer, decompile, or extract proprietary code. Do not upload or publish logs, manifests, binaries, plugin bundles, or user files from a machine without explicit user review.
 
 Do not run `Remove-AppxPackage`, `Add-AppxPackage`, `winget`, `npx`, or destructive cleanup while using this skill. Ask before stopping long-running user-visible apps. Stopping `extension-host.exe` is usually acceptable when it is locking the Codex Chrome plugin cache; explain that it is a child native-host process and Chrome can restart it.
 
@@ -49,7 +51,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\repair-codex-windo
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\repair-codex-windows-plugins.ps1 -RepairChromeNativeHost
 ```
 
-The script avoids MSIX reinstall/repack work. It can add standard Windows directories to the user PATH, copy the bundled marketplace mirror from the installed Codex resources, re-add bundled plugins with the Codex CLI, run the Chrome plugin's `installManifest.mjs`, generate `extension-host-config.json`, and repair `.codex\chrome-native-hosts.json`.
+The script avoids uninstall, reinstall, package modification, redistribution, and bypass work. It can add standard Windows directories to the user PATH, copy the bundled marketplace mirror from the user's installed Codex resources into that user's local Codex state, re-add bundled plugins with the Codex CLI, run the Chrome plugin's `installManifest.mjs`, generate `extension-host-config.json`, and repair `.codex\chrome-native-hosts.json`.
 
 ## Manual Checks
 
@@ -91,4 +93,4 @@ computer-use@openai-bundled  installed, enabled
 
 Recent Desktop logs no longer show `spawn powershell.exe ENOENT`, `spawn reg ENOENT`, `spawn tar ENOENT`, or `bundled_plugins_marketplace_resolve_failed EBUSY` after a full Codex Desktop restart.
 
-If all local plugin, PATH, native host, and extension checks pass but the UI still blocks access because of Desktop feature gates or Statsig, then escalate to the separate Codex Desktop patch/repack workflow.
+If all local plugin, PATH, native host, and extension checks pass but the UI still blocks access, stop. Do not attempt feature-gate bypasses or package patching from this skill; recommend official support, an official update, or a user-managed reinstall path.

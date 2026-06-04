@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Windows Plugin Repair"
+  short_description: "Repair Windows plugin state"
+  default_prompt: "Diagnose and repair my Codex Desktop plugins on Windows"
